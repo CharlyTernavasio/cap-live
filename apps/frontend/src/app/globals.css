@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-bg:        #EDF2FA;
+  --color-bg-card:   #FFFFFF;
+  --color-bg-input:  #F4F7FC;
+  --color-border:    #D8E2F0;
+  --color-border-strong: #B8C8DF;
+  --color-nav:       #09184D;
+  --color-nav-text:  #FFFFFF;
+  --color-nav-muted: rgba(255,255,255,0.5);
+  --color-accent:    #7B5BF2;
+  --color-accent-hover: #6A4AE0;
+  --color-title:     #2F2E2E;
+  --color-body:      #4A4A50;
+  --color-muted:     #808085;
+  --color-muted-light: #A0A0A8;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-title);
+  font-family: var(--font-inter, system-ui, sans-serif);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--color-border-strong); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-muted); }
+
+/* Mobile */
+@media (max-width: 1024px) {
+  input, select, textarea { font-size: 16px !important; }
+}
