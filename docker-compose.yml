@@ -3,16 +3,16 @@ version: '3.9'
 services:
   postgres:
     image: postgres:16-alpine
-    container_name: cap_postgres
+    container_name: caplive_postgres
     restart: unless-stopped
     environment:
-      POSTGRES_DB:       connected_assets
+      POSTGRES_DB:       cap_live
       POSTGRES_USER:     postgres
       POSTGRES_PASSWORD: postgres
     ports:
-      - "5432:5432"
+      - "5433:5432"
     volumes:
-      - cap_postgres_data:/var/lib/postgresql/data
+      - caplive_postgres_data:/var/lib/postgresql/data
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres"]
       interval: 5s
@@ -20,4 +20,4 @@ services:
       retries: 5
 
 volumes:
-  cap_postgres_data:
+  caplive_postgres_data:
